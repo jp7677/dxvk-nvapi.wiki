@@ -1,4 +1,4 @@
-This page contains known quirks/work arounds for usage with DXVK-NVAPI.
+This page contains known quirks / work arounds for usage with DXVK-NVAPI.
 
 ## Monster Hunter World (MonsterHunterWorld.exe)
 
