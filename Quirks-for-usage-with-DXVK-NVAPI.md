@@ -1,4 +1,4 @@
-This page contains known quirks / work arounds for usage with DXVK-NVAPI.
+This page contains known quirks / workarounds for usage with DXVK-NVAPI.
 
 # General
 
@@ -8,7 +8,7 @@ The current DLSS implementation in Proton/DXVK/VKD3D-Proton i.c.w the Linux NVID
 
 ## DLSS 2.1.38 through 2.1.40
 
-DLSS implementation in this version range have a link-time dependency to `nvcuda.dll` and thus needs an `nvcuda` implementation to be present in Wine. This should be given in a.o. Proton and Wine-Staging unless disabled with `WINEDLLOVERRIDES`. An example is "Watch Dogs: Legion".
+DLSS in this version range has a link-time dependency on `nvcuda.dll` and thus needs an `nvcuda` implementation to be present in Wine. This should be given in a.o. Proton and Wine-Staging unless disabled with `WINEDLLOVERRIDES`. An example is "Watch Dogs: Legion".
 
 # Game / application specifics
 
