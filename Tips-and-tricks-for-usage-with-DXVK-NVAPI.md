@@ -2,7 +2,7 @@ This page contains known tips and tricks or workarounds for usage with DXVK-NVAP
 
 # General
 
-DXVK-NVAPI honors [DXVK device filter](https://github.com/doitsujin/dxvk#device-filter). Forcing to advertise only a specific GPU might solve issues in a multi-GPU setup. Additionally, running `nvidia-modprobe -u -c=0` might be needed on some systems to load NVIDIA's UVM kernel module.
+DXVK-NVAPI honors [DXVK device filter](https://github.com/doitsujin/dxvk#device-filter). Forcing to advertise only a specific GPU might solve issues in a multi-GPU setup. Additionally, running `nvidia-modprobe -u -c=0` for loading NVIDIA's UVM kernel module might be needed on some systems before using CUDA related features.
 
 ## DLSS 1.x
 
