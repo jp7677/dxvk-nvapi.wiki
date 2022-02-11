@@ -16,6 +16,10 @@ NVIDIA DLSS also requires `nvngx.dll` and `_nvngx.dll` to be present in the Wine
 
 DLSS in this version range has a link-time dependency on `nvcuda.dll` and thus needs a CUDA implementation to be present in Wine. This should be given in a.o. Proton and Wine-Staging unless disabled with `WINEDLLOVERRIDES`. An example is "Watch Dogs: Legion".
 
+## Reflex
+
+Using Reflex effectively with DXVK-NVAPI requires [LatencyFlex](https://github.com/ishitatsuyuki/LatencyFleX) being properly set up. See [Installation](https://github.com/ishitatsuyuki/LatencyFleX#installation) for instructions and [why-latencyflex](https://github.com/ishitatsuyuki/LatencyFleX#why-latencyflex) for a general context.
+
 ## PhysX
 
 PhysX utilizes CUDA, thus `nvcuda.dll` must also be present in the Wine prefix. Wine-Staging ships a suitable CUDA implementation. Additionally, the latest PhysX runtime should be used. `Winetricks` (or `Protontricks`) allows installing a suitable PhysX runtime. Having both requirements fulfilled allows enabling "Interactive Paper Debris" and "Interactive Smoke & Fog" in "Batman: Arkham Knight".
