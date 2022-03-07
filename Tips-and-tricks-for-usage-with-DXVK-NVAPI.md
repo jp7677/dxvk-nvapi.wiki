@@ -18,7 +18,7 @@ DLSS in this version range has a link-time dependency on `nvcuda.dll` and thus n
 
 ## Reflex
 
-Using Reflex effectively with DXVK-NVAPI requires [LatencyFlex](https://github.com/ishitatsuyuki/LatencyFleX) being properly set up. See [Installation](https://github.com/ishitatsuyuki/LatencyFleX#installation) for instructions and [why-latencyflex](https://github.com/ishitatsuyuki/LatencyFleX#why-latencyflex) for a general context.
+Using Reflex effectively with DXVK-NVAPI requires [LatencyFlex](https://github.com/ishitatsuyuki/LatencyFleX) being properly set up. See [Installation](https://github.com/ishitatsuyuki/LatencyFleX#installation) for instructions for setting up the Vulkan layer and the Wine extensions. See [why-latencyflex](https://github.com/ishitatsuyuki/LatencyFleX#why-latencyflex) for a general context.
 
 ## PhysX
 
