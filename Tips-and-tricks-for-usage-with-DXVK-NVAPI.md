@@ -29,7 +29,3 @@ PhysX utilizes CUDA, thus `nvcuda.dll` must also be present in the Wine prefix. 
 ## Monster Hunter World (MonsterHunterWorld.exe)
 
 Needs `WINEDLLOVERRIDES=nvngx=` set to prevent a crash during launch. The game wants to initialize DLSS 1.x, but likely fails to handle the resulting error from `nvngx` due to DLSS 1.x not being supported.
-
-## Assassin's Creed Odyssey (ACOdyssey.exe)
-
-Using "Assassin's Creed Odyssey" together with DXVK-NVAPI results in a notification about outdated driver version. Overriding the driver version with `DXVK_NVAPI_DRIVER_VERSION` shows an updated version in the game settings but the notification stays. Likely a still unknown requirement is not given. Disabling the UPlay overlay makes the notification disappear.
