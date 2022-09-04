@@ -31,3 +31,7 @@ See also this [discussion](https://github.com/ValveSoftware/Proton/issues/421#is
 ## Monster Hunter World (MonsterHunterWorld.exe)
 
 Needs `WINEDLLOVERRIDES=nvngx=` set to prevent a crash during launch. The game wants to initialize DLSS 1.x, but likely fails to handle the resulting error from `nvngx` due to DLSS 1.x not being supported.
+
+## Marvel's Guardians of the Galaxy (gotg.exe)
+
+DLSS itself works in this game when NVAPI is present, but it still needs DXGI to spoof an AMD GPU to get started. See (https://github.com/HansKristian-Work/vkd3d-proton/issues/1216)[https://github.com/HansKristian-Work/vkd3d-proton/issues/1216] for more information and a possible work around.
