@@ -34,4 +34,4 @@ Needs `WINEDLLOVERRIDES=nvngx=` set to prevent a crash during launch. The game w
 
 ## Marvel's Guardians of the Galaxy (gotg.exe)
 
-DLSS itself works in this game when NVAPI is present, but it still needs DXGI to spoof an AMD GPU to get started. See (https://github.com/HansKristian-Work/vkd3d-proton/issues/1216)[https://github.com/HansKristian-Work/vkd3d-proton/issues/1216] for more information and a possible work around.
+DLSS itself works in this game when NVAPI is present, but it still needs DXGI to spoof an AMD GPU to get started. See [https://github.com/HansKristian-Work/vkd3d-proton/issues/1216](https://github.com/HansKristian-Work/vkd3d-proton/issues/1216) for more information and a possible work around.
