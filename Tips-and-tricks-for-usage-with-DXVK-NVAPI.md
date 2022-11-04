@@ -10,7 +10,7 @@ The current DLSS implementation in Proton/DXVK/VKD3D-Proton i.c.w the Linux NVID
 
 ## DLSS 2.x
 
-NVIDIA DLSS also requires `nvngx.dll` and `_nvngx.dll` to be present in the `system32` directory of the Wine prefix. Proton and Lutris copy the relevant files automatically when enabling NVAPI. Both files should come with the NVIDIA driver and are usually findable in `/lib64/nvidia/wine/`.
+NVIDIA DLSS also requires `nvngx.dll` and `_nvngx.dll` to be present in the `system32` directory of the Wine prefix. Proton and Lutris copy the relevant files automatically when enabling NVAPI. Both files are part of the NVIDIA driver installation and are usually findable in `/lib64/nvidia/wine/`.
 
 ## DLSS 2.1.38 through 2.1.40
 
