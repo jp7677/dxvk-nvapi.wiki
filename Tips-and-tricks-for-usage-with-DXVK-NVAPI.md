@@ -10,7 +10,7 @@ The current DLSS implementation in Proton/DXVK/VKD3D-Proton i.c.w the Linux NVID
 
 ## DLSS 2.x
 
-NVIDIA DLSS also requires `nvngx.dll` and `_nvngx.dll` to be present in the `system32` directory of the Wine prefix. Proton and Lutris copy the relevant files automatically when enabling NVAPI. Both files are part of the NVIDIA driver installation and are usually findable in `/lib64/nvidia/wine/`.
+NVIDIA DLSS also requires `nvngx.dll` and `_nvngx.dll` to be present in the `system32` directory of the Wine prefix. Proton and Lutris copy the relevant files automatically when enabling NVAPI. Both files are part of the NVIDIA driver installation and are usually findable in `/lib64/nvidia/wine/`. Additionally the absence of the registry key `FullPath` (set to `C:\Windows\system32`) in `HKEY_LOCAL_MACHINE\SOFTWARE\NVIDIA Corporation\Global\NGXCore` might prevent NVNGX from initializing correctly.
 
 ## DLSS 2.1.38 through 2.1.40
 
@@ -27,10 +27,6 @@ PhysX utilizes CUDA, thus `nvcuda.dll` must also be present in the Wine prefix. 
 See also this [discussion](https://github.com/ValveSoftware/Proton/issues/421#issuecomment-1093491482) and following posts on the GitHub Proton issues list for additional information for older PhysX implementations.
 
 # Game / application specifics
-
-## Monster Hunter World (MonsterHunterWorld.exe)
-
-Needs `WINEDLLOVERRIDES=nvngx=` set to prevent a crash during launch. The game wants to initialize DLSS 1.x, but likely fails to handle the resulting error from `nvngx` due to DLSS 1.x not being supported.
 
 ## Marvel's Guardians of the Galaxy (gotg.exe)
 
