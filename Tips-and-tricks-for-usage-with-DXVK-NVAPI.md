@@ -10,7 +10,9 @@ The current DLSS implementation in Proton/DXVK/VKD3D-Proton i.c.w the Linux NVID
 
 ## DLSS 2.x
 
-NVIDIA DLSS also requires `nvngx.dll` and `_nvngx.dll` to be present in the `system32` directory of the Wine prefix. Proton and Lutris copy the relevant files automatically when enabling NVAPI. Both files are part of the NVIDIA driver installation and are usually findable in `/lib64/nvidia/wine/`. Additionally the absence of the registry key `FullPath` (set to `C:\Windows\system32`) in `HKEY_LOCAL_MACHINE\SOFTWARE\NVIDIA Corporation\Global\NGXCore` might prevent NVNGX from initializing correctly.
+DXVK-NVAPI uses entry points in VKD3D-Proton and DXVK for implementing DLSS relevant methods.
+
+NVIDIA DLSS also requires `nvngx.dll` and `_nvngx.dll` to be present in the `system32` directory of the Wine prefix. Proton and other popular game launchers copy the relevant files automatically when enabling NVAPI. Both files are part of the NVIDIA driver installation and are usually findable in `/lib64/nvidia/wine/`. Additionally the absence of the registry key `FullPath` (set to `C:\Windows\system32`) in `HKEY_LOCAL_MACHINE\SOFTWARE\NVIDIA Corporation\Global\NGXCore` might prevent NVNGX from initializing correctly.
 
 ## DLSS 2.1.38 through 2.1.40
 
@@ -18,7 +20,10 @@ DLSS in this version range has a link-time dependency on `nvcuda.dll` and thus n
 
 ## Reflex
 
-Using Reflex effectively with DXVK-NVAPI requires [LatencyFlex](https://github.com/ishitatsuyuki/LatencyFleX) being properly set up. See [Installation](https://github.com/ishitatsuyuki/LatencyFleX#installation) for instructions for setting up the Vulkan layer and the Wine extensions. See [why-latencyflex](https://github.com/ishitatsuyuki/LatencyFleX#why-latencyflex) for a general context.
+Reflex support in DXVK-NVAPI has two flavors.
+
+- Using entry points in VKD3D-Proton (since https://github.com/HansKristian-Work/vkd3d-proton/commit/3d6aef38c68577667746b0c33ea2950aeb209036) and DXVK (still WIP in https://github.com/doitsujin/dxvk/pull/3690), which in turn rely on a Vulkan device having support for `VK_NV_low_latency2` extension. The NVIDIA proprietary driver supports this extension since r550.
+- Using [LatencyFlex](https://github.com/ishitatsuyuki/LatencyFleX). See [Installation](https://github.com/ishitatsuyuki/LatencyFleX#installation) for instructions for setting up the Vulkan layer and the Wine extensions. See [why-latencyflex](https://github.com/ishitatsuyuki/LatencyFleX#why-latencyflex) for a general context. The LatencyFlex implementation has preference when being detected.
 
 ## PhysX
 
@@ -30,4 +35,4 @@ See also this [discussion](https://github.com/ValveSoftware/Proton/issues/421#is
 
 ## Marvel's Guardians of the Galaxy (gotg.exe)
 
-DLSS itself works with this game when NVAPI is present, but it still needs DXVK's DXGI to spoof an AMD GPU to get started. See [https://github.com/HansKristian-Work/vkd3d-proton/issues/1216](https://github.com/HansKristian-Work/vkd3d-proton/issues/1216) for more information and a possible work around.
+This game can be started and DLSS itself works when NVAPI is present, but it is otherwise unplayable due to issues when an NVIDIA GPU is exposed. See [https://github.com/HansKristian-Work/vkd3d-proton/issues/1216](https://github.com/HansKristian-Work/vkd3d-proton/issues/1216#issuecomment-1585021226) and newer comments for more information.
