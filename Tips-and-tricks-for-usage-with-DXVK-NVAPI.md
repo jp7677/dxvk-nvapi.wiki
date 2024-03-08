@@ -22,7 +22,7 @@ DLSS in this version range has a link-time dependency on `nvcuda.dll` and thus n
 
 Reflex support in DXVK-NVAPI has two flavors.
 
-- Using entry points in VKD3D-Proton (since https://github.com/HansKristian-Work/vkd3d-proton/commit/3d6aef38c68577667746b0c33ea2950aeb209036) and DXVK (still WIP in https://github.com/doitsujin/dxvk/pull/3690), which in turn rely on a Vulkan device having support for `VK_NV_low_latency2` extension. The NVIDIA proprietary driver supports this extension since r550.
+- Using entry points in VKD3D-Proton (since https://github.com/HansKristian-Work/vkd3d-proton/commit/3d6aef38c68577667746b0c33ea2950aeb209036) and DXVK (still WIP in https://github.com/doitsujin/dxvk/pull/3690), which in turn relies on a Vulkan device having support for `VK_NV_low_latency2` extension. The NVIDIA proprietary driver supports this extension since r550.
 - Using [LatencyFlex](https://github.com/ishitatsuyuki/LatencyFleX). See [Installation](https://github.com/ishitatsuyuki/LatencyFleX#installation) for instructions for setting up the Vulkan layer and the Wine extensions. See [why-latencyflex](https://github.com/ishitatsuyuki/LatencyFleX#why-latencyflex) for a general context. The LatencyFlex implementation has preference when being detected.
 
 ## PhysX
