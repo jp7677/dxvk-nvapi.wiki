@@ -168,4 +168,22 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_p
 
 ## Recommendations and full examples
 
-_TODO_
+Applying driver settings does not override NGX snippets/dlls. Use `PROTON_ENABLE_NGX_UPDATER=1` (See [ngx.html](https://download.nvidia.com/XFree86/Linux-x86_64/570.86.16/README/ngx.html) from the NVIDIA driver documentation) for automatic snippets updates and then add the DRS settings that enable DLSS overrides:
+
+- NGX_DLSS_RR_OVERRIDE=on
+- NGX_DLSS_SR_OVERRIDE=on
+- NGX_DLSS_FG_OVERRIDE=on
+
+Overriding DLSS snippets for all three mentioned NGX features and force latest preset for DLSS-SR and DLSS-RR looks like this with a one liner suitable for e.g. launch options:
+
+- `DXVK_NVAPI_DRS_SETTINGS=NGX_DLSS_RR_OVERRIDE=on,NGX_DLSS_SR_OVERRIDE=on,NGX_DLSS_FG_OVERRIDE=on,NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=RENDER_PRESET_LATEST,NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=RENDER_PRESET_LATEST`
+
+or like this with separate environment variables:
+
+- `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE=on`
+- `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE=on`
+- `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE=on`
+- `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
+- `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
+
+Note that PROTON_ENABLE_NGX_UPDATER had some issues before R570 driver release and there's still some chance that it won't work in all titles. If you start seeing games quietly failing to launch and hanging or crashing, this variable may be the cause.
