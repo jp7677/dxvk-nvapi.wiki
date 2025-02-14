@@ -1,0 +1,171 @@
+# DRS Settings
+
+DXVK-NVAPI newer than Commit [c13ab33](https://github.com/jp7677/dxvk-nvapi/commit/c13ab338cd8d2e890fd69e695f5f830e345e2f37) allows to pass driver settings to an application, when requested by an application. Those driver settings are set with environment variables.
+
+`DXVK_NVAPI_DRS_SETTINGS` allows providing custom values for arbitrary driver settings with keys and values of DWORD (u32) types. Format is `setting1=value1,setting2=value2,…` where both `settingN` and `valueN` are unsigned 32-bit integers and can be prefixed with `0x` or `0X` to parse them as hexadecimal numbers. Additionally, several well known settings are supported in their named/text form, for both keys and values. Each supported named setting can also be configured with a dedicated environment variable. The names of environment variable is case-sensitive, the value is not. If a setting is set via both `DXVK_NVAPI_DRS_SETTINGS` and its own dedicated environment variable, the latter takes precedence.
+
+## Well known settings
+
+### Override DLSS mode to be DLAA
+
+- Key: `NGX_DLAA_OVERRIDE`
+- Values:
+  - `DLAA_DEFAULT`
+  - `DLAA_ON`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlaa_override=dlaa_on`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLAA_OVERRIDE=dlaa_on`
+
+### Override DLSSG multi-frame count
+
+- Key: `NGX_DLSSG_MULTI_FRAME_COUNT`
+- Values:
+  - `MIN`
+  - `MAX`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_multi_frame_count=max`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_MULTI_FRAME_COUNT=max`
+
+### Enable DLSS-FG override
+
+- Key: `NGX_DLSS_FG_OVERRIDE`
+- Values:
+  - `OFF`
+  - `ON`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_fg_override=on`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE=on`
+
+### Override DLSS-RR performance mode
+
+- Key: `NGX_DLSS_RR_MODE`
+- Values:
+  - `PERFORMANCE`
+  - `BALANCED`
+  - `QUALITY`
+  - `SNIPPET_CONTROLLED`
+  - `DLAA`
+  - `ULTRA_PERFORMANCE`
+  - `CUSTOM`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_rr_mode=dlaa`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=dlaa`
+
+### Override DLSS performance mode to be ultra-perfomance
+
+- Key: `NGX_DLSS_OVERRIDE_OPTIMAL_SETTINGS`
+- Values:
+  - `NONE`
+  - `PERF_TO_9X`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_override_optimal_settings=none`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_OVERRIDE_OPTIMAL_SETTINGS=none`
+
+### Enable DLSS-RR override
+
+- Key: `NGX_DLSS_RR_OVERRIDE`
+- Values:
+  - `OFF`
+  - `ON`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_rr_override=on`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE=on`
+
+### Override DLSS-RR preset
+
+- Key: `NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION`
+- Values:
+  - `OFF`
+  - `RENDER_PRESET_A`
+  - `RENDER_PRESET_B`
+  - `RENDER_PRESET_C`
+  - `RENDER_PRESET_D`
+  - `RENDER_PRESET_E`
+  - `RENDER_PRESET_F`
+  - `RENDER_PRESET_G`
+  - `RENDER_PRESET_H`
+  - `RENDER_PRESET_I`
+  - `RENDER_PRESET_J`
+  - `RENDER_PRESET_K`
+  - `RENDER_PRESET_L`
+  - `RENDER_PRESET_M`
+  - `RENDER_PRESET_N`
+  - `RENDER_PRESET_O`
+  - `RENDER_PRESET_LATEST`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_rr_override_render_preset_selection=render_preset_latest`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
+
+### Override DLSS-SR performance mode
+
+- Key: `NGX_DLSS_SR_MODE`
+- Values:
+  - `PERFORMANCE`
+  - `BALANCED`
+  - `QUALITY`
+  - `SNIPPET_CONTROLLED`
+  - `DLAA`
+  - `ULTRA_PERFORMANCE`
+  - `CUSTOM`
+  - `DEFAULT` 
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_sr_mode=dlaa`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_MODE=dlaa`
+
+### Enable DLSS-SR override
+
+- Key: `NGX_DLSS_SR_OVERRIDE`
+- Values:
+  - `OFF`
+  - `ON`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_sr_override=on`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE=on`
+
+### Override DLSS-SR presets
+
+- Key: `NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION`
+- Values:
+  - `OFF`
+  - `RENDER_PRESET_A`
+  - `RENDER_PRESET_B`
+  - `RENDER_PRESET_C`
+  - `RENDER_PRESET_D`
+  - `RENDER_PRESET_E`
+  - `RENDER_PRESET_F`
+  - `RENDER_PRESET_G`
+  - `RENDER_PRESET_H`
+  - `RENDER_PRESET_I`
+  - `RENDER_PRESET_J`
+  - `RENDER_PRESET_K`
+  - `RENDER_PRESET_L`
+  - `RENDER_PRESET_M`
+  - `RENDER_PRESET_N`
+  - `RENDER_PRESET_O`
+  - `RENDER_PRESET_LATEST`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_sr_override_render_preset_selection=render_preset_latest`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
+
+## Recommendations and full examples
+
+_TODO_
