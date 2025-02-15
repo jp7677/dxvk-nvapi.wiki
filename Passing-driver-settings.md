@@ -166,7 +166,7 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_sr_override_render_preset_selection
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 
-## Examples
+## NGX snippet updates
 
 Applying driver settings does not override NGX snippets/dlls. Use `PROTON_ENABLE_NGX_UPDATER=1` (See [ngx.html](https://download.nvidia.com/XFree86/Linux-x86_64/570.86.16/README/ngx.html) from the NVIDIA driver documentation) for automatic snippets updates and then add the DRS settings that enable DLSS overrides:
 
