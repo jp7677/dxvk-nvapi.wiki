@@ -187,7 +187,7 @@ or like this with separate environment variables:
 - `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 - `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 
-or like this when putting those options into Proton's `user_settings.py`:
+or like this when putting those options into Proton's [user_settings.py](https://github.com/ValveSoftware/Proton/blob/experimental_9.0/user_settings.sample.py):
 
 ```json
 {
