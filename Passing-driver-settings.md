@@ -2,7 +2,7 @@
 
 DXVK-NVAPI newer than Commit [c13ab33](https://github.com/jp7677/dxvk-nvapi/commit/c13ab338cd8d2e890fd69e695f5f830e345e2f37) allows to pass driver settings to an application, when requested by an application. Those driver settings are set with environment variables.
 
-`DXVK_NVAPI_DRS_SETTINGS` allows providing custom values for arbitrary driver settings with keys and values of DWORD (u32) types. Format is `setting1=value1,setting2=value2,…` where both `settingN` and `valueN` are unsigned 32-bit integers and can be prefixed with `0x` or `0X` to parse them as hexadecimal numbers. Additionally, several well known settings are supported in their named/text form, for both keys and values. Each supported named setting can also be configured with a dedicated environment variable. The names of environment variable is case-sensitive, the value is not. If a setting is set via both `DXVK_NVAPI_DRS_SETTINGS` and its own dedicated environment variable, the latter takes precedence.
+`DXVK_NVAPI_DRS_SETTINGS` allows providing custom values for arbitrary driver settings with keys and values of DWORD (u32) types. Format is `setting1=value1,setting2=value2,…` where both `settingN` and `valueN` are unsigned 32-bit integers and can be prefixed with `0x` or `0X` to parse them as hexadecimal numbers. Additionally, several well known settings are supported in their named/text form, for both keys and values. Each supported named setting can also be configured with a dedicated environment variable. The name of said environment variable is case-sensitive, the value is not. If a setting is set via both `DXVK_NVAPI_DRS_SETTINGS` and its own dedicated environment variable, the latter takes precedence.
 
 ## Well known settings
 
