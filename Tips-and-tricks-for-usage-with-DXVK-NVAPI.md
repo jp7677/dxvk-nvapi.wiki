@@ -28,6 +28,8 @@ Reflex support in DXVK-NVAPI has three flavors.
 
 All flavours rely on a Vulkan device having support for the `VK_NV_low_latency2` extension. The NVIDIA proprietary driver supports this extension since driver version R550.
 
+DXVK-NVAPI until version 0.8 additionally supports Reflex using [LatencyFleX](https://github.com/ishitatsuyuki/LatencyFleX). Support for LatencyFlex has been removed in newer versions.
+
 ## PhysX
 
 PhysX utilizes CUDA, thus `nvcuda.dll` must also be present in the Wine prefix. A suitable implementation for Wine can be found [here](https://github.com/SveSop/nvidia-libs). Wine-Staging unfortunately no longer ships `nvcuda.dll`. Note that `nvcuda.dll` found in regular/experimental Proton does not work since it only contains a stub implementation (see https://github.com/ValveSoftware/wine/pull/119).
