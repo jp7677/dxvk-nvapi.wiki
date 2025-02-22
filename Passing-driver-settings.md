@@ -26,9 +26,9 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLAA_OVERRIDE=dlaa_on`
   - `MAX`
   - `DEFAULT`
 
-Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_multi_frame_count=max`
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_multi_frame_count=3`
 
-Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_MULTI_FRAME_COUNT=max`
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_MULTI_FRAME_COUNT=3`
 
 ### Enable DLSS-FG override
 
