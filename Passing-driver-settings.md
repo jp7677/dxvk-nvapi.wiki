@@ -166,7 +166,7 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_sr_override_render_preset_selection
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 
-## NGX snippet updates
+## NGX snippet updates and preset overrides 
 
 Applying driver settings does not override NGX snippets/dlls. Use `PROTON_ENABLE_NGX_UPDATER=1` (See [ngx.html](https://download.nvidia.com/XFree86/Linux-x86_64/570.86.16/README/ngx.html) from the NVIDIA driver documentation) for automatic snippets updates and then add the DRS settings that enable DLSS overrides:
 
@@ -201,3 +201,9 @@ or like this when putting those options into Proton's [user_settings.py](https:/
 ```
 
 Note that `PROTON_ENABLE_NGX_UPDATER` had some issues before R570 driver release and there's still some chance that it won't work in all titles. If you start seeing games quietly failing to launch, this variable may be the cause.
+
+As a side note, NGX offers registry settings for enabling graphical indicators for [DLSS](https://github.com/NVIDIA/DLSS/tree/main/utils) and [DLSSG](https://github.com/NVIDIAGameWorks/Streamline/blob/main/docs/ProgrammingGuideDLSS_G.md#200-dlss-fg-indicator-text). Those can be used to validate a different snippet or preset. For convenience, those registry settings can be set with a [DXVK-NVAPI tweak](https://github.com/jp7677/dxvk-nvapi?tab=readme-ov-file#tweaks-debugging-and-troubleshooting): `DXVK_NVAPI_SET_NGX_DEBUG_OPTIONS=DLSSIndicator=1024,DLSSGIndicator=2` for showing indicators and `DXVK_NVAPI_SET_NGX_DEBUG_OPTIONS=DLSSIndicator=0,DLSSGIndicator=0` for hiding the indicators. Be aware, this tweak permanently modifies the registry. The NGX indicators looks like this:
+
+![](https://private-user-images.githubusercontent.com/26201033/408866484-0d3796c9-fbf1-4ef5-b48c-43292053cd48.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NDAyMzU3MzcsIm5iZiI6MTc0MDIzNTQzNywicGF0aCI6Ii8yNjIwMTAzMy80MDg4NjY0ODQtMGQzNzk2YzktZmJmMS00ZWY1LWI0OGMtNDMyOTIwNTNjZDQ4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTAyMjIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUwMjIyVDE0NDM1N1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQ0ZGYzMjlmYjg2OTgzNWM3ZDBlMzc3ZWQ0MDYwZmQ5YWMzNWIzY2U4Yjg5YTE1ODUzYTAwOGZjNThiOGM1MjYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.OIVPD6WL92iIoZ1wAFhlXpSe29hy2jp40yDhggb0_0Y)
+
+(Bottom left and top left)
