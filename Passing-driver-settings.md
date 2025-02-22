@@ -22,10 +22,10 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLAA_OVERRIDE=dlaa_on`
 
 - Key: `NGX_DLSSG_MULTI_FRAME_COUNT`
 - Values:
+  - _`<VALUE>`_
   - `MIN`
   - `MAX`
   - `DEFAULT`
-  - `<value>`
 
 Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_multi_frame_count=3`
 
