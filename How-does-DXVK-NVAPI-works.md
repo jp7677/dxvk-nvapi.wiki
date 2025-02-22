@@ -16,4 +16,4 @@ Doing it this way is convenient since it exposes exactly the same adapters/outpu
 
 ## TODO
 
-Add notes about NVML and Lfx.
+Add notes about NVML.
