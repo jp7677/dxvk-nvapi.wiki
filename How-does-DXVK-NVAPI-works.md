@@ -16,4 +16,4 @@ Doing it this way is convenient since it exposes exactly the same adapters/outpu
 
 ## TODO
 
-Add notes about NVML.
+Add notes about NVML, D3DLowLatencyDevice, VulkanLowLatencyDevice, NVOFAPI.
