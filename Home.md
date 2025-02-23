@@ -4,7 +4,7 @@ Welcome to the DXVK-NVAPI Wiki!
 
 [Tips and tricks for usage with DXVK-NVAPI](https://github.com/jp7677/dxvk-nvapi/wiki/Tips-and-tricks-for-usage-with-DXVK-NVAPI)
 
-[Passing-driver-settings](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings)
+[Passing driver settings](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings)
 
 ## Internals
 
