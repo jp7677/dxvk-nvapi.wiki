@@ -41,4 +41,4 @@ See also this [discussion](https://github.com/ValveSoftware/Proton/issues/421#is
 
 ## Marvel's Guardians of the Galaxy (gotg.exe)
 
-This game used to be unplayable when an NVIDIA GPU is exposed, but nowadays it works fine. The following launch options allow DLSS and RTX: `VKD3D_CONFIG=force_raw_va_cbv PROTON_FORCE_NVAPI=1 %command%`. See [https://github.com/HansKristian-Work/vkd3d-proton/issues/1216](https://github.com/HansKristian-Work/vkd3d-proton/issues/1216#issuecomment-1585021226) for more information.
+This game used to be unplayable when an NVIDIA GPU is exposed, but it works fine with the 570 driver version. The following launch options allow DLSS and RTX: `VKD3D_CONFIG=force_raw_va_cbv PROTON_FORCE_NVAPI=1 %command%`. See [https://github.com/HansKristian-Work/vkd3d-proton/issues/1216](https://github.com/HansKristian-Work/vkd3d-proton/issues/1216#issuecomment-1585021226) for more information.
