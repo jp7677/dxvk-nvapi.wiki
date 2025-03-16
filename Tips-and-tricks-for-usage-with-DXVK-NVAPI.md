@@ -41,4 +41,4 @@ See also this [discussion](https://github.com/ValveSoftware/Proton/issues/421#is
 
 ## Marvel's Guardians of the Galaxy (gotg.exe)
 
-This game can be started and DLSS itself works when NVAPI is present, but it is otherwise unplayable due to issues when an NVIDIA GPU is exposed. See [https://github.com/HansKristian-Work/vkd3d-proton/issues/1216](https://github.com/HansKristian-Work/vkd3d-proton/issues/1216#issuecomment-1585021226) and newer comments for more information.
+This game used to be unplayable when an NVIDIA GPU is exposed, but this is no longer the case. The following launch options allow DLSS and RTX: `VKD3D_CONFIG=force_raw_va_cbv PROTON_FORCE_NVAPI=1 %command%`. See [https://github.com/HansKristian-Work/vkd3d-proton/issues/1216](https://github.com/HansKristian-Work/vkd3d-proton/issues/1216#issuecomment-1585021226) for more information.
