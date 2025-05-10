@@ -26,9 +26,9 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLAA_OVERRIDE=dlaa_on`
   - `PERF_TO_9X`
   - `DEFAULT`
 
-Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_override_optimal_settings=none`
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_override_optimal_settings=perf_to_9x`
 
-Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_OVERRIDE_OPTIMAL_SETTINGS=none`
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_OVERRIDE_OPTIMAL_SETTINGS=perf_to_9x`
 
 ### Override DLSS-SR performance mode
 
@@ -46,6 +46,8 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_OVERRIDE_OPTIMAL_SETTINGS=none`
 Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_sr_mode=dlaa`
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_MODE=dlaa`
+
+Note: `CUSTOM` scales can be set with the key `0x10E41DF5`. Setting a custom scale of 75% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_SR_MODE=custom,DXVK_NVAPI_DRS_SETTINGS=0x10E41DF5=75`.
 
 ### Enable DLSS-SR DLL/Snippet override
 
@@ -103,6 +105,8 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_p
 Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_rr_mode=dlaa`
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=dlaa`
+
+Note: `CUSTOM` scales can be set with the key `0x10C7D4A2`. Setting a custom scale of 90% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=custom,DXVK_NVAPI_DRS_SETTINGS=0x10C7D4A2=90`.
 
 ### Enable DLSS-RR DLL/Snippet override
 
