@@ -33,9 +33,9 @@ DXVK-NVAPI until version 0.8 additionally supports Reflex using [LatencyFleX](ht
 ## PhysX
 
 PhysX utilizes CUDA, thus `nvcuda.dll` must also be present in the Wine prefix. A suitable implementation for Wine can be found [here](https://github.com/SveSop/nvidia-libs). Wine-Staging unfortunately no longer ships `nvcuda.dll`. Note that `nvcuda.dll` found in regular/experimental Proton does not work since it only contains a stub implementation (see https://github.com/ValveSoftware/wine/pull/119).
-Additionally, the latest PhysX runtime should be used. `Winetricks` (or `Protontricks`) allows installing the PhysX runtime. Having both requirements fulfilled allows enabling "Interactive Paper Debris" and "Interactive Smoke & Fog" in "Batman: Arkham Knight".
+Additionally, the latest PhysX runtime should be used. `Winetricks` (or `Protontricks`) allows installing the PhysX runtime. Having both requirements fulfilled allows enabling "Interactive Paper Debris" and "Interactive Smoke & Fog" in "Batman: Arkham Knight". 
 
-See also this [discussion](https://github.com/ValveSoftware/Proton/issues/421#issuecomment-1093491482) and following posts on the GitHub Proton issues list for additional information for older PhysX implementations.
+See also this [discussion](https://github.com/ValveSoftware/Proton/issues/421#issuecomment-1093491482) and following posts on the GitHub Proton issues list for additional information for older PhysX implementations. There are also cases known where a title ships its own PhysX files which might interfere, see [discussion](https://github.com/jp7677/dxvk-nvapi/issues/277#issuecomment-2676107210).
 
 # Game / application specifics
 
