@@ -49,9 +49,7 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_MODE=dlaa`
 
 Use [Override DLSS-SR scaling ratio](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings#override-dlss-sr-scaling-ratio) for specifying `CUSTOM` scales. Setting a custom scale of 75% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=custom,NGX_DLSS_RR_OVERRIDE_SCALING_RATIO=75`.
 
-Pre https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53 :
-`CUSTOM` scales can be set with the key `0x10E41DF5`, thus setting a custom scale of 75% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_SR_MODE=custom,DXVK_NVAPI_DRS_SETTINGS=0x10E41DF5=75`.
-
+Before https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53 , `CUSTOM` scales can be set with the key `0x10E41DF5`, thus setting a custom scale of 75% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_SR_MODE=custom,DXVK_NVAPI_DRS_SETTINGS=0x10E41DF5=75`.
 
 ### Override DLSS-SR scaling ratio
 
@@ -126,9 +124,7 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=dlaa`
 
 Use [Override DLSS-RR scaling ratio](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings#override-dlss-rr-scaling-ratio) for specifying `CUSTOM` scales. Setting a custom scale of 90% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=custom,NGX_DLSS_RR_OVERRIDE_SCALING_RATIO=90`.
 
-Before https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53 :
-`CUSTOM` scales can be set with the key `0x10C7D4A2`, thus setting a custom scale of 90% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=custom,DXVK_NVAPI_DRS_SETTINGS=0x10C7D4A2=90`.
-
+Before https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53 , `CUSTOM` scales can be set with the key `0x10C7D4A2`, thus setting a custom scale of 90% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=custom,DXVK_NVAPI_DRS_SETTINGS=0x10C7D4A2=90`.
 
 ### Override DLSS-RR scaling ratio
 
