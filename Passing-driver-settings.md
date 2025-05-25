@@ -49,6 +49,25 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_MODE=dlaa`
 
 Note: `CUSTOM` scales can be set with the key `0x10E41DF5`. Setting a custom scale of 75% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_SR_MODE=custom,DXVK_NVAPI_DRS_SETTINGS=0x10E41DF5=75`.
 
+### Override DLSS-SR scaling ratio
+
+Since https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53
+
+This requires [Override DLSS-SR performance mode](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings#override-dlss-sr-performance-mode) to be set to `CUSTOM`.
+
+- Key: `NGX_DLSS_SR_OVERRIDE_SCALING_RATIO`
+- Values:
+  - _`<VALUE>`_
+  - `MIN`
+  - `MAX`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_sr_override_scaling_ratio=75`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_SCALING_RATIO=75`
+
+Valid _VALUEs_ are from 33 to 100.
+
 ### Enable DLSS-SR DLL/Snippet override
 
 - Key: `NGX_DLSS_SR_OVERRIDE`
@@ -76,11 +95,6 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE=on`
   - `RENDER_PRESET_H`
   - `RENDER_PRESET_I`
   - `RENDER_PRESET_J`
-  - `RENDER_PRESET_K`
-  - `RENDER_PRESET_L`
-  - `RENDER_PRESET_M`
-  - `RENDER_PRESET_N`
-  - `RENDER_PRESET_O`
   - `RENDER_PRESET_LATEST`
   - `DEFAULT`
 
@@ -108,6 +122,26 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=dlaa`
 
 Note: `CUSTOM` scales can be set with the key `0x10C7D4A2`. Setting a custom scale of 90% can be achieved with `DXVK_NVAPI_DRS_NGX_DLSS_RR_MODE=custom,DXVK_NVAPI_DRS_SETTINGS=0x10C7D4A2=90`.
 
+
+### Override DLSS-RR scaling ratio
+
+Since https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53
+
+This requires [Override DLSS-RR performance mode](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings#override-dlss-rr-performance-mode) to be set to `CUSTOM`.
+
+- Key: `NGX_DLSS_RR_OVERRIDE_SCALING_RATIO`
+- Values:
+  - _`<VALUE>`_
+  - `MIN`
+  - `MAX`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_rr_override_scaling_ratio=75`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_SCALING_RATIO=75`
+
+Valid _VALUEs_ are from 33 to 100.
+
 ### Enable DLSS-RR DLL/Snippet override
 
 - Key: `NGX_DLSS_RR_OVERRIDE`
@@ -131,15 +165,6 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE=on`
   - `RENDER_PRESET_D`
   - `RENDER_PRESET_E`
   - `RENDER_PRESET_F`
-  - `RENDER_PRESET_G`
-  - `RENDER_PRESET_H`
-  - `RENDER_PRESET_I`
-  - `RENDER_PRESET_J`
-  - `RENDER_PRESET_K`
-  - `RENDER_PRESET_L`
-  - `RENDER_PRESET_M`
-  - `RENDER_PRESET_N`
-  - `RENDER_PRESET_O`
   - `RENDER_PRESET_LATEST`
   - `DEFAULT`
 
