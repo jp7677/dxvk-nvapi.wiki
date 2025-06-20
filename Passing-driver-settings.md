@@ -53,7 +53,7 @@ Before https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd
 
 ### Override DLSS-SR scaling ratio
 
-Since https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53_.
 
 This requires [Override DLSS-SR performance mode](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings#override-dlss-sr-performance-mode) to be set to `CUSTOM`.
 
@@ -128,7 +128,7 @@ Before https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd
 
 ### Override DLSS-RR scaling ratio
 
-Since https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/0bcef80fac77ee7a4f13556228bdd5617b83af53_.
 
 This requires [Override DLSS-RR performance mode](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings#override-dlss-rr-performance-mode) to be set to `CUSTOM`.
 
