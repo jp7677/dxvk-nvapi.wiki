@@ -84,6 +84,8 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE=on`
 
 ### Override DLSS-SR presets
 
+_Presets K-O are vailable since https://github.com/jp7677/dxvk-nvapi/commit/84238d8b9d4f245c1cdc987dabb3d6ff18f78705_.
+
 - Key: `NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION`
 - Values:
   - `OFF`
@@ -97,6 +99,11 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE=on`
   - `RENDER_PRESET_H`
   - `RENDER_PRESET_I`
   - `RENDER_PRESET_J`
+  - `RENDER_PRESET_K`
+  - `RENDER_PRESET_L`
+  - `RENDER_PRESET_M`
+  - `RENDER_PRESET_N`
+  - `RENDER_PRESET_O`
   - `RENDER_PRESET_LATEST`
   - `DEFAULT`
 
@@ -159,6 +166,8 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE=on`
 
 ### Override DLSS-RR preset
 
+_Presets G-O are vailable since https://github.com/jp7677/dxvk-nvapi/commit/84238d8b9d4f245c1cdc987dabb3d6ff18f78705_.
+
 - Key: `NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION`
 - Values:
   - `OFF`
@@ -168,6 +177,15 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE=on`
   - `RENDER_PRESET_D`
   - `RENDER_PRESET_E`
   - `RENDER_PRESET_F`
+  - `RENDER_PRESET_G`
+  - `RENDER_PRESET_H`
+  - `RENDER_PRESET_I`
+  - `RENDER_PRESET_J`
+  - `RENDER_PRESET_K`
+  - `RENDER_PRESET_L`
+  - `RENDER_PRESET_M`
+  - `RENDER_PRESET_N`
+  - `RENDER_PRESET_O`
   - `RENDER_PRESET_LATEST`
   - `DEFAULT`
 
