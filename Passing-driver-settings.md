@@ -207,6 +207,8 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_multi_frame_count=3`
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_MULTI_FRAME_COUNT=3`
 
+Valid _VALUEs_ are: `0` (application-controlled), `1` (2x), `2` (3x) and `3` (4x).
+
 ### Enable DLSS-FG DLL/Snippet override
 
 - Key: `NGX_DLSS_FG_OVERRIDE`
