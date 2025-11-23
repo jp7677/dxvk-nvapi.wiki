@@ -4,19 +4,32 @@ This page contains known tips and tricks or workarounds for usage with DXVK-NVAP
 
 DXVK-NVAPI honors [DXVK device filter](https://github.com/doitsujin/dxvk#device-filter). Forcing to advertise only a specific GPU might solve issues in a multi-GPU setup. Additionally, running `nvidia-modprobe -u -c=0` for loading NVIDIA's UVM kernel module might be needed on some systems before using CUDA related features like DLSS or PhysX.
 
-## DLSS 1.x
+## DLSS SR 1.x
 
 The current DLSS implementation in Proton/DXVK/VKD3D-Proton i.c.w the Linux NVIDIA driver only supports DLSS 2.x. DLSS is not available / cannot be enabled for games that wants to use DLSS 1.x. An example is "Battlefield V".
 
-## DLSS 2.x
+## DLSS SR 2.x
 
 DXVK-NVAPI uses entry points in VKD3D-Proton and DXVK for implementing DLSS relevant methods.
 
 NVIDIA DLSS also requires `nvngx.dll` and `_nvngx.dll` to be present in the `system32` directory of the Wine prefix. Proton and other popular game launchers copy the relevant files automatically when enabling NVAPI. Both files are part of the NVIDIA driver installation and are usually findable in `/lib64/nvidia/wine/`. Additionally the absence of the registry key `FullPath` (set to `C:\Windows\system32`) in `HKEY_LOCAL_MACHINE\SOFTWARE\NVIDIA Corporation\Global\NGXCore` might prevent NVNGX from initializing correctly.
 
-## DLSS 2.1.38 through 2.1.40
+## DLSS SR 2.1.38 through 2.1.40
 
 DLSS in this version range has a link-time dependency on `nvcuda.dll` and thus needs a CUDA implementation to be present in Wine. This should be given in a.o. Proton and Wine-Staging unless disabled with `WINEDLLOVERRIDES`. An example is "Watch Dogs: Legion".
+
+## DLSS Frame Generation
+
+While DLSS SR requires an NVIDIA Turing GPU (20xx series), DLSS Frame Generation needs an NVIDIA Ada GPU (40xx series) or newer.
+
+Some general tips when frame generation isn't available or does not work correctly:
+
+- In a multi-GPU environment, Wine might assign the same LUID to multiple adapters. Please recreate your Wine prefix when VKD3D-Proton show a log entry like `warn:vkd3d-proton:d3d12_find_physical_device: Multiple adapters found with LUID 03f2`. See [#325](https://github.com/jp7677/dxvk-nvapi/issues/325#issuecomment-3535469808) for a related issue. Tuning the Vulkan loader to point to a single GPU only ([https://vulkan.lunarg.com/doc/view/latest/mac/LoaderDriverInterface.html#driver-discovery](https://vulkan.lunarg.com/doc/view/latest/mac/LoaderDriverInterface.html#driver-discovery)) has a similar effect.
+- DLSS Frame Generation needs hardware GPU scheduling. Wine/Proton should correctly report this for NVIDIA GPUs through the D3DKMT API. There are titles ("Black Myth Wukong") that also look for a `HwSchMode` DWORD key in the registry under `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers` which needs to be set to `2`. See [https://old.reddit.com/r/linux_gaming/comments/1ovilj7/black_myth_wukong_benchmark_dlss_frame_gen_bug/](https://old.reddit.com/r/linux_gaming/comments/1ovilj7/black_myth_wukong_benchmark_dlss_frame_gen_bug/) for the original post.
+- In case of frame timing issues, overriding the NGX snippets might solve those. See [Passing driver settings](https://github.com/jp7677/dxvk-nvapi/wiki/Passing-driver-settings#ngx-snippet-updates-and-preset-overrides) for guidance.
+- In other cases of frame timing issues, it has been reported that replacing an included Streamline version with a newer version from [https://github.com/NVIDIA-RTX/Streamline/releases](https://github.com/NVIDIA-RTX/Streamline/releases) can mitigate this effect. See [#245](https://github.com/jp7677/dxvk-nvapi/issues/245#issuecomment-3264084019) and following posts for context.
+
+Note that there are cases where it is still unknown why frame generation is not available ("Enlisted" / "War Thunder (D3D12)")
 
 ## Reflex
 
