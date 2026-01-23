@@ -86,6 +86,8 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE=on`
 
 _Presets K-O available since https://github.com/jp7677/dxvk-nvapi/commit/84238d8b9d4f245c1cdc987dabb3d6ff18f78705_.
 
+_Starting with DLSS 4.5, `latest` should be read as `recommended`_.
+
 - Key: `NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION`
 - Values:
   - `OFF`
@@ -167,6 +169,8 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE=on`
 ### Override DLSS-RR preset
 
 _Presets G-O available since https://github.com/jp7677/dxvk-nvapi/commit/84238d8b9d4f245c1cdc987dabb3d6ff18f78705_.
+
+_Starting with DLSS 4.5, `latest` should be read as `recommended`_.
 
 - Key: `NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION`
 - Values:
