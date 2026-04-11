@@ -197,43 +197,6 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_rr_override_render_preset_selection
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 
-### Override DLSSG dynamic multi-frame count max
-
-_Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
-
-- Key: `NGX_DLSSG_DYNAMIC_MULTI_FRAME_COUNT_MAX`
-- Values:
-  - _`<VALUE>`_
-  - `OFF`
-  - `MIN`
-  - `MAX`
-  - `DEFAULT`
-
-Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_dynamic_multi_frame_count_max=5`
-
-Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_DYNAMIC_MULTI_FRAME_COUNT_MAX=5`
-
-Valid _VALUEs_ are: `0` (off), `1` (up to 2x), `2` (up to 3x), `3` (up to 4x), `4` (up to 5x), `5` (up to 6x), …, up to theoretical max value of `16777215` (up to 16777216x, not currently supported).
-
-### Override DLSSG dynamic target frame rate
-
-_Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
-
-- Key: `NGX_DLSSG_DYNAMIC_TARGET_FRAME_RATE`
-- Values:
-  - _`<VALUE>`_
-  - `DISABLED`
-  - `MIN`
-  - `MAX`
-  - `AUTO`
-  - `DEFAULT`
-
-Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_dynamic_target_frame_rate=240`
-
-Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_DYNAMIC_TARGET_FRAME_RATE=240`
-
-Valid _VALUEs_ are: `0` (disabled), `1` (1 FPS), …, up to theoretical max value of `0xFFFFFF` (16777215 FPS), and `0x1000000` (auto).
-
 ### Override DLSSG mode
 
 _Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
@@ -267,7 +230,56 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_multi_frame_count=3`
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_MULTI_FRAME_COUNT=3`
 
-Valid _VALUEs_ are: `0` (off / application-controlled), `1` (2x), `2` (3x), `3` (4x), `4` (5x), `5` (6x), …, up to theoretical max value of 15 (16x, not currently supported).
+Valid _VALUEs_ are: `0` (off / application-controlled), `1` (2x), `2` (3x), `3` (4x), `4` (5x), `5` (6x). The theoretical, currently not supported, max value is 15 (16x).
+
+### Override DLSSG dynamic target frame rate
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
+
+- Key: `NGX_DLSSG_DYNAMIC_TARGET_FRAME_RATE`
+- Values:
+  - _`<VALUE>`_
+  - `DISABLED`
+  - `MIN`
+  - `MAX`
+  - `AUTO`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_dynamic_target_frame_rate=240`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_DYNAMIC_TARGET_FRAME_RATE=240`
+
+Valid _VALUEs_ are: `0` (disabled), `1` (1 FPS), …, up to a theoretical max value of 16777215, and `0x1000000` (auto).
+
+### Override DLSSG dynamic multi-frame count max
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
+
+- Key: `NGX_DLSSG_DYNAMIC_MULTI_FRAME_COUNT_MAX`
+- Values:
+  - _`<VALUE>`_
+  - `OFF`
+  - `MIN`
+  - `MAX`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_dynamic_multi_frame_count_max=5`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_DYNAMIC_MULTI_FRAME_COUNT_MAX=5`
+
+Valid _VALUEs_ are: `0` (off), `1` (up to 2x), `2` (up to 3x), `3` (up to 4x), `4` (up to 5x), `5` (up to 6x). The theoretical max value is `16777215` (up to 16777216x, not currently supported).
+
+### Enable DLSS-FG DLL/Snippet override
+
+- Key: `NGX_DLSS_FG_OVERRIDE`
+- Values:
+  - `OFF`
+  - `ON`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_fg_override=on`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE=on`
 
 ### Override DLSS-FG presets
 
@@ -309,18 +321,6 @@ _Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af
 Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_fg_override_render_preset_selection=render_preset_b`
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_b`
-
-### Enable DLSS-FG DLL/Snippet override
-
-- Key: `NGX_DLSS_FG_OVERRIDE`
-- Values:
-  - `OFF`
-  - `ON`
-  - `DEFAULT`
-
-Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_fg_override=on`
-
-Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE=on`
 
 
 ## NGX snippet updates and preset overrides 
