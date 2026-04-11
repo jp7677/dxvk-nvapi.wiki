@@ -197,12 +197,68 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_rr_override_render_preset_selection
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 
+### Override DLSSG dynamic multi-frame count max
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
+
+- Key: `NGX_DLSSG_DYNAMIC_MULTI_FRAME_COUNT_MAX`
+- Values:
+  - _`<VALUE>`_
+  - `OFF`
+  - `MIN`
+  - `MAX`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_dynamic_multi_frame_count_max=5`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_DYNAMIC_MULTI_FRAME_COUNT_MAX=5`
+
+Valid _VALUEs_ are: `0` (off), `1` (up to 2x), `2` (up to 3x), `3` (up to 4x), `4` (up to 5x), `5` (up to 6x), …, up to theoretical max value of `16777215` (up to 16777216x, not currently supported).
+
+### Override DLSSG dynamic target frame rate
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
+
+- Key: `NGX_DLSSG_DYNAMIC_TARGET_FRAME_RATE`
+- Values:
+  - _`<VALUE>`_
+  - `DISABLED`
+  - `MIN`
+  - `MAX`
+  - `AUTO`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_dynamic_target_frame_rate=240`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_DYNAMIC_TARGET_FRAME_RATE=240`
+
+Valid _VALUEs_ are: `0` (disabled), `1` (1 FPS), …, up to theoretical max value of `0xFFFFFF` (16777215 FPS), and `0x1000000` (auto).
+
+### Override DLSSG mode
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
+
+- Key: `NGX_DLSSG_MODE`
+- Values:
+  - `DISABLED`
+  - `OFF`
+  - `ON`
+  - `AUTO`
+  - `DYNAMIC`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_mode=dynamic`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_MODE=dynamic`
 
 ### Override DLSSG multi-frame count
+
+_`OFF` named value is available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
 
 - Key: `NGX_DLSSG_MULTI_FRAME_COUNT`
 - Values:
   - _`<VALUE>`_
+  - `OFF`
   - `MIN`
   - `MAX`
   - `DEFAULT`
@@ -211,7 +267,48 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlssg_multi_frame_count=3`
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSSG_MULTI_FRAME_COUNT=3`
 
-Valid _VALUEs_ are: `0` (application-controlled), `1` (2x), `2` (3x) and `3` (4x).
+Valid _VALUEs_ are: `0` (off / application-controlled), `1` (2x), `2` (3x), `3` (4x), `4` (5x), `5` (6x), …, up to theoretical max value of 15 (16x, not currently supported).
+
+### Override DLSS-FG presets
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/4dc798fc014101831af27c168691eea7130d2c7e_.
+
+- Key: `NGX_DLSS_FG_OVERRIDE_RENDER_PRESET_SELECTION`
+- Values:
+  - `OFF`
+  - `RENDER_PRESET_A`
+  - `RENDER_PRESET_B`
+  - `RENDER_PRESET_C`
+  - `RENDER_PRESET_D`
+  - `RENDER_PRESET_E`
+  - `RENDER_PRESET_F`
+  - `RENDER_PRESET_G`
+  - `RENDER_PRESET_H`
+  - `RENDER_PRESET_I`
+  - `RENDER_PRESET_J`
+  - `RENDER_PRESET_K`
+  - `RENDER_PRESET_L`
+  - `RENDER_PRESET_M`
+  - `RENDER_PRESET_N`
+  - `RENDER_PRESET_O`
+  - `RENDER_PRESET_P`
+  - `RENDER_PRESET_Q`
+  - `RENDER_PRESET_R`
+  - `RENDER_PRESET_S`
+  - `RENDER_PRESET_T`
+  - `RENDER_PRESET_U`
+  - `RENDER_PRESET_V`
+  - `RENDER_PRESET_W`
+  - `RENDER_PRESET_X`
+  - `RENDER_PRESET_Y`
+  - `RENDER_PRESET_Z`
+  - `RENDER_PRESET_DEFAULT`
+  - `RENDER_PRESET_LATEST`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_fg_override_render_preset_selection=render_preset_b`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_b`
 
 ### Enable DLSS-FG DLL/Snippet override
 
@@ -234,9 +331,9 @@ Applying driver settings does not override NGX snippets/dlls. Use `PROTON_ENABLE
 - NGX_DLSS_RR_OVERRIDE=on
 - NGX_DLSS_FG_OVERRIDE=on
 
-Overriding DLSS snippets for all three mentioned NGX features and force latest preset for DLSS-SR and DLSS-RR looks like this with a one liner suitable for e.g. launch options:
+Overriding DLSS snippets for all three mentioned NGX features and force latest preset for DLSS-SR, DLSS-RR and DLSS-FG looks like this with a one liner suitable for e.g. launch options:
 
-- `PROTON_ENABLE_NGX_UPDATER=1 DXVK_NVAPI_DRS_SETTINGS=NGX_DLSS_SR_OVERRIDE=on,NGX_DLSS_RR_OVERRIDE=on,NGX_DLSS_FG_OVERRIDE=on,NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest,NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
+- `PROTON_ENABLE_NGX_UPDATER=1 DXVK_NVAPI_DRS_SETTINGS=NGX_DLSS_SR_OVERRIDE=on,NGX_DLSS_RR_OVERRIDE=on,NGX_DLSS_FG_OVERRIDE=on,NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest,NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest,NGX_DLSS_FG_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 
 or like this with separate environment variables:
 
@@ -246,6 +343,7 @@ or like this with separate environment variables:
 - `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE=on`
 - `DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 - `DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
+- `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_latest`
 
 or like this when putting those options into Proton's [user_settings.py](https://github.com/ValveSoftware/Proton/blob/experimental_9.0/user_settings.sample.py):
 
@@ -256,7 +354,8 @@ or like this when putting those options into Proton's [user_settings.py](https:/
     "DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE": "on",
     "DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE": "on",
     "DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION": "render_preset_latest",
-    "DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION": "render_preset_latest"
+    "DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION": "render_preset_latest",
+    "DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE_RENDER_PRESET_SELECTION": "render_preset_latest"
 }
 ```
 
