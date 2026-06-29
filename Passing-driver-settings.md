@@ -322,6 +322,51 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_fg_override_render_preset_selection
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_b`
 
+### Enable DLSS NR override
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/41eb25d3a815fe86207251081aed9ce6a7019277_.
+
+- Key: `NGX_DLSS_NR_OVERRIDE`
+- Values:
+  - `OFF`
+  - `ON`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_nr_override=on`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_NR_OVERRIDE=on`
+
+### Override DLSS NR presets
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/41eb25d3a815fe86207251081aed9ce6a7019277_.
+
+- Key: `NGX_DLSS_NR_OVERRIDE_RENDER_PRESET_SELECTION`
+- Values:
+  - `OFF`
+  - `RENDER_PRESET_A`
+  - `RENDER_PRESET_B`
+  - `RENDER_PRESET_C`
+  - `RENDER_PRESET_D`
+  - `RENDER_PRESET_LATEST`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_nr_override_render_preset_selection=render_preset_c`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_NR_OVERRIDE_RENDER_PRESET_SELECTION=render_preset_c`
+
+### Enable DLSS NR SL override
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/41eb25d3a815fe86207251081aed9ce6a7019277_.
+
+- Key: `NGX_DLSS_NR_SL_OVERRIDE`
+- Values:
+  - `OFF`
+  - `ON`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_nr_sl_override=on`
+
+Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_NR_SL_OVERRIDE=on`
 
 ## NGX snippet updates and preset overrides 
 
