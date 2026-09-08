@@ -370,7 +370,7 @@ Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_NR_SL_OVERRIDE=on`
 
 ### Enable Streamline override
 
-_Available since https://github.com/jp7677/dxvk-nvapi/commit/6eccf856a0b7082107a78b1d438645f326be51fa.
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/6eccf856a0b7082107a78b1d438645f326be51fa_.
 
 - Key: `SL_DLSS_OVERRIDE`
 - Values:
