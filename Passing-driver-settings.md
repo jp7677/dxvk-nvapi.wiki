@@ -368,6 +368,20 @@ Example 1: `DXVK_NVAPI_DRS_SETTINGS=ngx_dlss_nr_sl_override=on`
 
 Example 2: `DXVK_NVAPI_DRS_NGX_DLSS_NR_SL_OVERRIDE=on`
 
+### Enable Streamline override
+
+_Available since https://github.com/jp7677/dxvk-nvapi/commit/6eccf856a0b7082107a78b1d438645f326be51fa.
+
+- Key: `SL_DLSS_OVERRIDE`
+- Values:
+  - `OFF`
+  - `ON`
+  - `DEFAULT`
+
+Example 1: `DXVK_NVAPI_DRS_SETTINGS=sl_dlss_override=on`
+
+Example 2: `DXVK_NVAPI_DRS_SL_DLSS_OVERRIDE=on`
+
 ## NGX snippet updates and preset overrides 
 
 Applying driver settings does not override NGX snippets/dlls. Use `PROTON_ENABLE_NGX_UPDATER=1` (See [ngx.html](https://download.nvidia.com/XFree86/Linux-x86_64/570.86.16/README/ngx.html) from the NVIDIA driver documentation) for automatic snippets updates and then add the DRS settings that enable DLSS overrides:
